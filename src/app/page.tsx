@@ -7,9 +7,9 @@ import HomeClient from "./HomeClient";
 ═══════════════════════════════════════════════════════════ */
 export const metadata: Metadata = {
   title:
-    "Il est chouette · Assistant personnel à Nice – Courses, pharmacie, voiturier et aide du quotidien",
+    "Il est chouette · Conciergerie et assistant personnel à Nice – Courses, voiturier et aide du quotidien",
   description:
-    "Il est chouette est votre assistant personnel à Nice : courses supermarché, médicaments, repas, achats du quotidien, accompagnement, voiturier, dépannage informatique et petits bricolages pour habitants, seniors et touristes. Disponible 7j/7 sur WhatsApp.",
+    "Il est chouette est votre assistant personnel à Nice : conciergerie, courses supermarché, médicaments, repas, achats du quotidien, accompagnement, voiturier, dépannage informatique et petits bricolages pour habitants, seniors et touristes. Disponible 7j/7 sur WhatsApp.",
   keywords:
     "coursier Nice, livraison courses Nice, médicaments à domicile Nice, voiturier Nice, dépannage informatique Nice, bricolage Nice, service à la personne Nice, aide seniors Nice, conciergerie Nice, il est chouette, livraison repas Nice, accompagnement rendez-vous Nice",
   robots: { index: true, follow: true },
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     title:
       "Il est chouette · Assistant personnel à Nice – Voiturier, courses et aide du quotidien",
     description:
-      "Votre assistant personnel à Nice : courses, pharmacie, repas, accompagnement, aide administrative, dépannage informatique et petits bricolages. Disponible 7j/7 sur WhatsApp.",
+      "Votre assistant personnel à Nice : conciergerie, courses, pharmacie, repas, accompagnement, aide administrative, dépannage informatique et petits bricolages. Disponible 7j/7 sur WhatsApp.",
     url: "https://www.ilestchouette.fr/",
     siteName: "Il est chouette",
     locale: "fr_FR",
@@ -58,7 +58,7 @@ const jsonLd = {
   },
   areaServed: [{ "@type": "City", name: "Nice" }],
   description:
-    "Service de coursier humain, voiturier et d'aide du quotidien à Nice pour habitants, seniors et touristes : courses, médicaments, repas, accompagnement, aide administrative, dépannage informatique et petits bricolages.",
+    "Service de conciergerie, coursier humain, voiturier et d'aide du quotidien à Nice pour habitants, seniors et touristes : courses, médicaments, repas, accompagnement, aide administrative, dépannage informatique et petits bricolages.",
   openingHoursSpecification: [
     {
       "@type": "OpeningHoursSpecification",
@@ -80,6 +80,11 @@ const faqJsonLd = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
   mainEntity: [
+    {
+      "@type": "Question",
+      name: "Proposez-vous un service de conciergerie à Nice ?",
+      acceptedAnswer: { "@type": "Answer", text: "Oui, pour les locations saisonnières, les résidences secondaires et les hôtes : accueil des voyageurs, remise des clés, courses avant l'arrivée, passage au logement et petits dépannages, à Nice et environs proches. Demandez votre devis gratuit." },
+    },
     {
       "@type": "Question",
       name: "Proposez-vous des services de bricolage à Nice ?",

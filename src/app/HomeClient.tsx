@@ -10,6 +10,19 @@ const WHATSAPP_URL =
     "Bonjour, je voudrais commander une course avec Il est chouette."
   );
 
+const CONCIERGERIE_URL =
+  "https://wa.me/33695427312?text=" +
+  encodeURIComponent("Bonjour, je souhaite un devis pour un service de conciergerie à Nice. Mon logement : ");
+
+const CONCIERGERIE = [
+  { emoji: "👋", title: "Accueil des voyageurs", desc: "Arrivées et départs : on accueille vos hôtes sur place et on leur présente le logement." },
+  { emoji: "🔑", title: "Remise & gestion des clés", desc: "Remise en main propre, récupération au départ, double à déposer." },
+  { emoji: "🧺", title: "Courses avant l'arrivée", desc: "Frigo rempli, produits de première nécessité, petites attentions de bienvenue." },
+  { emoji: "🏠", title: "Passage au logement", desc: "Une visite en votre absence, avec un retour par message." },
+  { emoji: "🔨", title: "Petits dépannages", desc: "Ampoule, wifi, meuble à monter : on intervient pour que le séjour continue." },
+  { emoji: "📘", title: "Livret d'accueil digital", desc: "Avec Tourist Book, notre propre solution, toutes les infos du logement sur mobile." },
+];
+
 const SERVICES = [
   { id: "supermarket", emoji: "🛒", label: "Courses supermarché", desc: "On fait tes courses à ta place dans ton magasin habituel." },
   { id: "meds", emoji: "💊", label: "Médicaments & pharmacie", desc: "Récupération d'ordonnances et de médicaments à l'officine." },
@@ -60,6 +73,10 @@ const DEVIS_URL =
   encodeURIComponent("Bonjour, je souhaite demander un devis à Il est chouette pour : ");
 
 const FAQ = [
+  {
+    q: "Proposez-vous un service de conciergerie à Nice ?",
+    a: "Oui, pour les locations saisonnières, les résidences secondaires et les hôtes : accueil des voyageurs, remise des clés, courses avant l'arrivée, passage au logement et petits dépannages, à Nice et environs proches. Demandez votre devis gratuit.",
+  },
   {
     q: "Proposez-vous des services de bricolage à Nice ?",
     a: "Oui ! Il est chouette propose des services de bricolage et petits travaux à domicile partout à Nice : montage de meubles, petites réparations, remplacement d'ampoules, fixation de tableaux... Demandez votre devis gratuit au au 06 95 42 73 12.",
@@ -134,7 +151,7 @@ export default function HomeClient() {
             <h1 className="text-2xl md:text-3xl lg:text-[2.2rem] font-bold leading-tight">
               Votre assistant personnel à Nice
               <span className="block mt-2 text-orange-100/90">
-                Courses, pharmacie, voiturier, bricolage — un seul appel suffit.
+                Conciergerie, courses, voiturier, bricolage — un seul appel suffit.
               </span>
             </h1>
 
@@ -218,6 +235,41 @@ export default function HomeClient() {
               </div>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* ══════════════════════ CONCIERGERIE ══════════════════════ */}
+      <section id="conciergerie" className="scroll-mt-16 bg-orange-50 border-b border-orange-100 py-12 md:py-16">
+        <div className="max-w-6xl mx-auto px-4 grid md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] gap-8 md:gap-12 items-center">
+          <div className="space-y-4">
+            <h2 className="text-2xl md:text-3xl font-bold leading-tight">
+              Conciergerie à Nice : votre logement entre de bonnes mains.
+            </h2>
+            <p className="text-sm md:text-base text-slate-600 leading-relaxed">
+              Location saisonnière, résidence secondaire ou simple absence : un seul contact, humain et local,
+              s&apos;occupe de vos voyageurs et de votre logement. Vous choisissez ce que vous déléguez, à la carte.
+            </p>
+            <a
+              href={CONCIERGERIE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => trackEvent("devis_conciergerie")}
+              className="inline-flex items-center justify-center rounded-full bg-slate-900 hover:bg-black text-white px-6 py-3 text-sm font-semibold transition"
+            >
+              Demander un devis conciergerie
+            </a>
+          </div>
+          <ul className="grid sm:grid-cols-2 gap-x-6 gap-y-5">
+            {CONCIERGERIE.map((c) => (
+              <li key={c.title} className="flex gap-3">
+                <span className="text-2xl leading-none" aria-hidden="true">{c.emoji}</span>
+                <div>
+                  <h3 className="text-sm font-semibold">{c.title}</h3>
+                  <p className="text-xs text-slate-600 leading-relaxed mt-1">{c.desc}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
