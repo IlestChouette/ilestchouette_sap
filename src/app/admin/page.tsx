@@ -1367,7 +1367,15 @@ export default function AdminPage() {
                         </button>
                       ))}
                     </div>
-                    <div className="flex gap-2">
+                    <div className="flex flex-wrap gap-2">
+                      <a href={`/api/admin/export-ventes?year=${comptaYear}`}
+                        className="px-4 py-2 rounded-xl bg-green-600 hover:bg-green-700 text-white text-sm font-semibold transition">
+                        ⬇️ Exporter ventes {comptaYear}
+                      </a>
+                      <a href={`/api/admin/tourist-book?year=${comptaYear}&detail=1`}
+                        className="px-4 py-2 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-sm font-semibold transition">
+                        ⬇️ Exporter Stripe {comptaYear}
+                      </a>
                       <button onClick={loadCompta}
                         className="px-4 py-2 rounded-xl bg-gray-100 hover:bg-gray-200 text-sm font-semibold text-gray-700 transition">
                         {comptaLoading ? "Chargement..." : "🔄 Actualiser"}
