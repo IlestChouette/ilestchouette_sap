@@ -273,6 +273,11 @@ export default function AdminPage() {
     setComptaLoading(false);
   }
 
+  // chargement automatique du Google Sheet à l'ouverture
+  useEffect(() => {
+    if (authed) loadCompta();
+  }, [authed]);
+
   /* ─── Filters ─── */
   const [filterMonth, setFilterMonth] = useState("");
   const [filterStatus, setFilterStatus] = useState("");
@@ -1330,7 +1335,7 @@ export default function AdminPage() {
                 .reduce((s, o) => s + (o.price_total ?? 0), 0);
 
               const manualRevenue = (compta?.recetes ?? [])
-                .filter((r) => (r["Date"] ?? "").includes(comptaYear.slice(2)))
+                .filter((r) => (r["Date"] ?? "").trim().endsWith(comptaYear.slice(2)))
                 .reduce((s, r) => s + (parseFloat(r["Montant"] ?? "0") || 0), 0);
 
               const edlRevenue = edlMissions
@@ -1342,7 +1347,7 @@ export default function AdminPage() {
               const totalRevenue = platformRevenue + manualRevenue + edlRevenue + tbRevenue;
 
               const totalDepenses = (compta?.depenses ?? [])
-                .filter((d) => (d["Date"] ?? "").includes(comptaYear.slice(2)))
+                .filter((d) => (d["Date"] ?? "").trim().endsWith(comptaYear.slice(2)))
                 .reduce((s, d) => {
                   const raw = (d["Montant TTC (€)"] ?? "").replace(/[€\s]/g, "").replace(",", ".");
                   return s + (parseFloat(raw) || 0);
@@ -1439,7 +1444,7 @@ export default function AdminPage() {
                             <div className="space-y-2">
                               {Object.entries(
                                 (compta.recetes ?? [])
-                                  .filter((r) => (r["Date"] ?? "").includes(comptaYear.slice(2)))
+                                  .filter((r) => (r["Date"] ?? "").trim().endsWith(comptaYear.slice(2)))
                                   .reduce((acc, r) => {
                                     const cat = r["Service réalisé"] ?? "Autre";
                                     acc[cat] = (acc[cat] ?? 0) + (parseFloat(r["Montant"] ?? "0") || 0);
@@ -1462,7 +1467,7 @@ export default function AdminPage() {
                             <div className="space-y-2">
                               {Object.entries(
                                 (compta.depenses ?? [])
-                                  .filter((d) => (d["Date"] ?? "").includes(comptaYear.slice(2)))
+                                  .filter((d) => (d["Date"] ?? "").trim().endsWith(comptaYear.slice(2)))
                                   .reduce((acc, d) => {
                                     const cat = d["Description / Nature de l'achat"] ?? "Autre";
                                     const raw = (d["Montant TTC (€)"] ?? "").replace(/[€\s]/g, "").replace(",", ".");
@@ -1499,7 +1504,7 @@ export default function AdminPage() {
                               </tr>
                             </thead>
                             <tbody>
-                              {(compta.recetes ?? []).filter((r) => (r["Date"] ?? "").includes(comptaYear.slice(2))).map((r, i) => (
+                              {(compta.recetes ?? []).filter((r) => (r["Date"] ?? "").trim().endsWith(comptaYear.slice(2))).map((r, i) => (
                                 <tr key={i} className="border-b border-gray-50 hover:bg-gray-50">
                                   <td className="py-2 pr-4 text-gray-500">{r["Date"]}</td>
                                   <td className="py-2 pr-4 text-gray-800">{r["Client"]}</td>
@@ -1533,7 +1538,7 @@ export default function AdminPage() {
                               </tr>
                             </thead>
                             <tbody>
-                              {(compta.depenses ?? []).filter((d) => (d["Date"] ?? "").includes(comptaYear.slice(2))).map((d, i) => (
+                              {(compta.depenses ?? []).filter((d) => (d["Date"] ?? "").trim().endsWith(comptaYear.slice(2))).map((d, i) => (
                                 <tr key={i} className="border-b border-gray-50 hover:bg-gray-50">
                                   <td className="py-2 pr-4 text-gray-500">{d["Date"]}</td>
                                   <td className="py-2 pr-4 text-gray-800">{d["Fournisseur"]}</td>

@@ -67,8 +67,8 @@ export default function BilanPage() {
       try {
         const res = await fetch("/api/sheets");
         const json = await res.json();
-        setRecetes((json.recetes ?? []).filter((r: any) => (r["Date"] ?? "").includes(yearShort)));
-        setDepenses((json.depenses ?? []).filter((d: any) => (d["Date"] ?? "").includes(yearShort)));
+        setRecetes((json.recetes ?? []).filter((r: any) => (r["Date"] ?? "").trim().endsWith(yearShort)));
+        setDepenses((json.depenses ?? []).filter((d: any) => (d["Date"] ?? "").trim().endsWith(yearShort)));
       } catch (e) {
         console.error("Sheets error:", e);
       }
