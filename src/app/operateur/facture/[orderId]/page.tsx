@@ -142,8 +142,11 @@ export default async function FacturePage({
   const method = assignment?.payment_method ?? null;
   const modeReglement = paymentLabel(method);
 
-  // 4) Montant TTC (micro-entreprise : pas de TVA)
+  // 4) Montant TTC, TVA 20 % incluse. Les factures antérieures au 08/12/2026
+  // restent telles qu'elles ont été émises.
   const totalTTC = order.price_total || 0;
+  const avecTva = (order.created_at ?? "9999") >= "2026-12-08";
+  const totalHT = Math.round((totalTTC / 1.2) * 100) / 100;
 
   // 5) Texte lisible du service (label joli + notes opérateur)
   const serviceLabel =
@@ -185,6 +188,12 @@ export default async function FacturePage({
               06200 Nice, France
               <br />
               SIREN : 942 069 949
+              {avecTva && (
+                <>
+                  <br />
+                  TVA intracommunautaire : FR11942069949
+                </>
+              )}
             </p>
           </div>
           <div>
@@ -291,9 +300,16 @@ export default async function FacturePage({
 
         {/* RÉCAP TOTAL + MENTION TVA */}
         <section className="flex flex-col items-end text-sm space-y-1 mb-8">
-          <p className="text-xs text-gray-600">
-            TVA non applicable, art. 293 B du CGI
-          </p>
+          {avecTva ? (
+            <>
+              <p>Total HT : {totalHT.toFixed(2)} €</p>
+              <p>TVA 20 % : {(totalTTC - totalHT).toFixed(2)} €</p>
+            </>
+          ) : (
+            <p className="text-xs text-gray-600">
+              TVA non applicable, art. 293 B du CGI
+            </p>
+          )}
           <p className="text-lg font-bold">
             Total TTC : {totalTTC.toFixed(2)} €
           </p>

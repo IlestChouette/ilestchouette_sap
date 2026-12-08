@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import Image from "next/image";
 
-const MODES_REGLEMENT = ["Virement bancaire", "Chèque", "Espèces", "Carte bancaire"];
+const MODES_REGLEMENT = ["Virement bancaire", "Chèque", "Espèces", "Carte bancaire", "Airbnb"];
 const MOIS_NOMS = ["Janvier","Février","Mars","Avril","Mai","Juin","Juillet","Août","Septembre","Octobre","Novembre","Décembre"];
 
 type Mission = {
@@ -80,6 +80,10 @@ export default function DocumentPage() {
   const [annee, moisNum] = doc.periode.split("-");
   const nomMois = MOIS_NOMS[parseInt(moisNum) - 1] ?? "";
   const clientIncomplet = !client.adresse || !client.cp_ville;
+  // Montants saisis = prix payé, TVA 20 % incluse. Les documents antérieurs au
+  // 08/12/2026 restent tels qu'ils ont été émis.
+  const avecTva = doc.created_at >= "2026-12-08";
+  const ht = (v: number) => (avecTva ? Math.round((Number(v) / 1.2) * 100) / 100 : Number(v));
 
   async function save(patch: Partial<Doc>) {
     setDoc(d => d && { ...d, ...patch });
@@ -134,6 +138,7 @@ export default function DocumentPage() {
             <Image src="/logo-chouette.png" alt="Il est Chouette" width={140} height={50} className="mb-2" />
             <p className="text-sm text-gray-600">SASU au capital de 5 000 €</p>
             <p className="text-sm text-gray-600">SIREN : 942 069 949 — RCS Nice</p>
+            {avecTva && <p className="text-sm text-gray-600">TVA : FR11942069949</p>}
             <p className="text-sm text-gray-600">143 Promenade des Anglais</p>
             <p className="text-sm text-gray-600">06200 Nice</p>
             <p className="text-sm text-gray-600">Tél : 06 95 42 73 12</p>
@@ -189,8 +194,8 @@ export default function DocumentPage() {
                 </td>
                 <td className="px-2 py-2 text-gray-500 align-top">{m.numero_mission || "-"}</td>
                 <td className="px-2 py-2 text-right align-top">1</td>
-                <td className="px-2 py-2 whitespace-nowrap text-right align-top">{Number(m.montant_ht).toFixed(2)} €</td>
-                <td className="px-2 py-2 font-semibold whitespace-nowrap text-right align-top">{Number(m.montant_ht).toFixed(2)} €</td>
+                <td className="px-2 py-2 whitespace-nowrap text-right align-top">{ht(m.montant_ht).toFixed(2)} €</td>
+                <td className="px-2 py-2 font-semibold whitespace-nowrap text-right align-top">{ht(m.montant_ht).toFixed(2)} €</td>
               </tr>
             ))}
           </tbody>
@@ -198,8 +203,8 @@ export default function DocumentPage() {
 
         <div className="flex justify-end mb-4">
           <div className="w-64 text-sm">
-            <div className="flex justify-between py-1 text-gray-600"><span>Total HT</span><span>{Number(doc.total).toFixed(2)} €</span></div>
-            <div className="flex justify-between py-1 text-gray-600"><span>TVA</span><span>0,00 €</span></div>
+            <div className="flex justify-between py-1 text-gray-600"><span>Total HT</span><span>{ht(doc.total).toFixed(2)} €</span></div>
+            <div className="flex justify-between py-1 text-gray-600"><span>{avecTva ? "TVA 20 %" : "TVA"}</span><span>{(Number(doc.total) - ht(doc.total)).toFixed(2)} €</span></div>
             <div className="flex justify-between py-2 text-base font-bold border-t border-gray-200">
               <span>{isProforma ? "Total estimé" : "Net à payer"}</span>
               <span className="text-orange-600">{Number(doc.total).toFixed(2)} €</span>
@@ -221,12 +226,16 @@ export default function DocumentPage() {
         </div>
 
         <div className="text-xs text-gray-500 space-y-1 mb-6 print:mb-2">
-          <p className="italic">TVA non applicable, art. 293 B du CGI.</p>
+          {!avecTva && <p className="italic">TVA non applicable, art. 293 B du CGI.</p>}
           {isProforma ? (
             <p>Document proforma sans valeur comptable, ne constitue pas une facture. Offre valable jusqu&apos;au {fr(doc.echeance)}.</p>
           ) : (
             <>
-              <p>Paiement à réception, au plus tard le {fr(doc.echeance)}. Pas d&apos;escompte pour paiement anticipé.</p>
+              {doc.modes.includes("Airbnb") ? (
+                <p className="font-semibold">Facture acquittée : montant déjà réglé via Airbnb.</p>
+              ) : (
+                <p>Paiement à réception, au plus tard le {fr(doc.echeance)}. Pas d&apos;escompte pour paiement anticipé.</p>
+              )}
               <p>En cas de retard de paiement : pénalités au taux de 3 fois le taux d&apos;intérêt légal (art. L441-10 du Code de commerce) et, pour les clients professionnels, indemnité forfaitaire pour frais de recouvrement de 40 € (art. D441-5).</p>
             </>
           )}

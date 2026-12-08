@@ -265,7 +265,7 @@ export default function BilanPage() {
         </section>
 
         <p className="text-xs text-gray-400 text-center">
-          TVA non applicable, art. 293 B du CGI — Il est Chouette SASU — SIREN 942 069 949 — {year}
+          Il est Chouette SASU — SIREN 942 069 949 — {year}
         </p>
       </div>
     </main>
