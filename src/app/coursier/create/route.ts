@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { supabaseAdmin } from "@/app/_lib/supabaseAdmin";
 
 export async function POST(req: Request) {
+  if (true as boolean) return NextResponse.json({ error: "Candidatures fermées" }, { status: 403 }); // candidatures fermées
   try {
     const body = await req.json();
 

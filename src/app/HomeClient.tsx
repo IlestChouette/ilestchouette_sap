@@ -183,9 +183,6 @@ export default function HomeClient() {
             <p className="text-xs md:text-sm text-orange-50/70 pt-1">
               Service humain, local et bienveillant pour les habitants,
               seniors et touristes à Nice.{" "}
-              <Link href="/coursier" className="underline hover:text-white transition-colors" onClick={() => trackEvent("click_devenir_coursier_hero")}>
-                Devenir coursier →
-              </Link>
             </p>
           </div>
 
@@ -559,7 +556,7 @@ export default function HomeClient() {
               Envie d'essayer Il est chouette ?
             </h2>
             <p className="text-sm text-slate-300">
-              Contacte-nous pour ta prochaine course ou pour devenir coursier.
+              Contacte-nous pour ta prochaine course.
               Nous sommes basés à Nice et nous développons la communauté pas à pas.
             </p>
             <p className="text-sm">
@@ -581,9 +578,9 @@ export default function HomeClient() {
             <Link href="/operateur" className="inline-flex items-center justify-center rounded-full bg-white text-slate-900 text-sm px-6 py-2.5 font-semibold shadow-md cursor-pointer hover:-translate-y-0.5 transition-transform" onClick={() => trackEvent("click_connexion_operateur_footer")}>
               Connexion opérateur
             </Link>
-            <Link href="/coursier" className="inline-flex items-center justify-center rounded-full border border-slate-600 text-sm px-6 py-2.5 font-semibold cursor-pointer hover:-translate-y-0.5 transition-transform" onClick={() => trackEvent("click_candidature_coursier_footer")}>
-              Envoyer ma candidature coursier
-            </Link>
+            <span className="inline-flex items-center justify-center rounded-full border border-slate-700 text-sm px-6 py-2.5 text-slate-400">
+              Candidatures coursier fermées pour le moment
+            </span>
           </div>
         </div>
       </section>

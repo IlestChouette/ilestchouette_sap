@@ -394,7 +394,10 @@ export default function CourierPage() {
   /* ============== CANDIDATURE COURSier ============== */
   async function handleSignup(e: React.FormEvent) {
     e.preventDefault();
-    setSignupErr("");
+    if (true as boolean) {
+      setSignupErr("Les candidatures sont fermées pour le moment.");
+      return;
+    }
     setSignupMsg("");
     setSignupLoading(true);
 
@@ -829,7 +832,7 @@ export default function CourierPage() {
                 }
                 onClick={() => setMode("signup")}
               >
-                Je veux devenir coursier
+                Candidature
               </button>
             </div>
 
@@ -878,80 +881,10 @@ export default function CourierPage() {
                 </p>
               </form>
             ) : (
-              /* --------- FORMULAIRE INSCRIPTION --------- */
-              <form onSubmit={handleSignup} className="space-y-3 mt-2">
-                <div className="grid grid-cols-2 gap-2">
-                  <div>
-                    <label className="block text-xs text-gray-600 mb-1">
-                      Prénom
-                    </label>
-                    <input
-                      className="border rounded px-3 py-2 w-full text-sm"
-                      value={firstName}
-                      onChange={(e) => setFirstName(e.target.value)}
-                      placeholder="Prénom"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-xs text-gray-600 mb-1">
-                      Nom
-                    </label>
-                    <input
-                      className="border rounded px-3 py-2 w-full text-sm"
-                      value={lastName}
-                      onChange={(e) => setLastName(e.target.value)}
-                      placeholder="Nom"
-                    />
-                  </div>
-                </div>
-
-                <div>
-                  <label className="block text-xs text-gray-600 mb-1">
-                    Email
-                  </label>
-                  <input
-                    className="border rounded px-3 py-2 w-full text-sm"
-                    type="email"
-                    value={signupEmail}
-                    onChange={(e) => setSignupEmail(e.target.value)}
-                    placeholder="ton.email@example.com"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-xs text-gray-600 mb-1">
-                    Téléphone
-                  </label>
-                  <input
-                    className="border rounded px-3 py-2 w-full text-sm"
-                    value={phone}
-                    onChange={(e) => setPhone(e.target.value)}
-                    placeholder="+33..."
-                  />
-                </div>
-
-                {signupErr && (
-                  <p className="text-xs text-red-600">{signupErr}</p>
-                )}
-                {signupMsg && (
-                  <p className="text-xs text-green-700">{signupMsg}</p>
-                )}
-
-                <button
-                  type="submit"
-                  disabled={signupLoading}
-                  className="w-full bg-black text-white rounded py-2 text-sm disabled:opacity-60 cursor-pointer"
-                >
-                  {signupLoading ? "Envoi..." : "Envoyer ma candidature"}
-                </button>
-
-                <p className="text-[11px] text-gray-500 mt-1 text-center">
-                  Merci de vouloir faire partie de la communauté chouette 🎉
-                  Nous agissons pour améliorer le quotidien du monde. Nous te
-                  contacterons bientôt par téléphone ou par mail pour un
-                  entretien.
-                </p>
-              </form>
+              <p className="text-sm text-gray-600 text-center mt-6 mb-2">
+                Les candidatures sont fermées pour le moment. Merci de votre
+                intérêt pour Il est chouette 🦉
+              </p>
             )}
           </div>
         </main>
